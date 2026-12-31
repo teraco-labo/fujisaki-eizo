@@ -41,10 +41,11 @@ small{font-size:.82em;font-weight:400}
 
 /* 上の欄 */
 .head{position:sticky;top:0;z-index:20;background:#fff}
-.head-in{display:flex;align-items:center;gap:32px;min-height:68px}
-.name{margin-right:auto;min-height:44px;padding-top:10px;text-decoration:none;display:flex;align-items:baseline;gap:14px}
-.name b{font:600 22px/1.2 var(--serif);letter-spacing:.04em;white-space:nowrap}
-.name span{font-size:12px;letter-spacing:.06em;color:var(--sub);white-space:nowrap}
+.head-in{display:flex;align-items:center;gap:32px;min-height:64px}
+.name{margin-right:auto;min-height:64px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+.name img{display:block;width:132px;height:auto} /* 名刺と同じロゴ。教室のホームページと同じ位置・同じ大きさ */
+.name b{font:600 20px/1.2 var(--serif);letter-spacing:.04em;white-space:nowrap}
+@media(max-width:1200px){.name b{font-size:18px}.name img{width:120px}}
 .menu{display:flex;gap:28px}
 .menu a{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:none}
 .menu a:hover{color:var(--forest);text-decoration:underline;text-underline-offset:6px}
@@ -52,7 +53,7 @@ small{font-size:.82em;font-weight:400}
 /* 最初の画面 */
 .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero,.sora{position:relative;overflow:hidden;background:#26342b;color:#fff;display:flex;align-items:flex-end}
-.hero{height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:520px;max-height:960px}
+.hero{height:calc(100vh - 108px);height:calc(100svh - 108px);min-height:520px;max-height:960px}
 .hero::after,.sora::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to top,rgba(12,22,16,.74) 0%,rgba(12,22,16,.54) 44%,rgba(12,22,16,0) 80%)}
 .hero-in,.sora-in{position:relative;z-index:1;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-bottom:clamp(32px,5vw,64px)}
@@ -187,11 +188,11 @@ details p{color:var(--sub);padding:4px 0 6px}
   body{font-size:16px}
   .wrap{padding:0 20px}
   .menu{display:none}
-  .head-in{min-height:60px;gap:12px}
-  .name b{font-size:20px}
+  .head-in{min-height:64px;gap:12px}
+  .name b{font-size:17px;letter-spacing:.02em}.name img{width:112px}
   .btn-s{padding:0 18px}
-  section[id]{scroll-margin-top:60px}
-  .hero{height:calc(100vh - 104px);height:calc(100svh - 104px);max-height:760px;min-height:500px}
+  section[id]{scroll-margin-top:64px}
+  .hero{height:calc(100vh - 108px);height:calc(100svh - 108px);max-height:760px;min-height:500px}
   .hero::after{background:linear-gradient(to top,rgba(12,22,16,.74) 0%,rgba(12,22,16,.46) 52%,rgba(12,22,16,0) 84%)}
   .hero-in{flex-direction:column;align-items:stretch;gap:22px;padding-bottom:22px}
   .hero-side{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px}
