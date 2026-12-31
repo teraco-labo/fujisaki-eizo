@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eizo.teraco-labo.com/sitemap.xml
