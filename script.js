@@ -23,9 +23,15 @@
   document.querySelectorAll('[data-film]').forEach(function (v) {
     var box = v.closest('section'), btn = box.querySelector('[data-stop]'), stopped = false, seen = false;
     var small = box.className === 'sora' ? tab.matches : sp.matches; /* 空撮は、タブレットでも正方形の映像 */
-    if (small) v.poster = v.dataset.posterSp;
+    /* 最初の画面の写真はすぐ、下の空撮の写真は近づいてから読む */
+    function still() { v.poster = small ? v.dataset.posterSp : v.dataset.poster; }
+    if (box.classList.contains('hero')) still();
+    else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { still(); o.disconnect(); } }, { rootMargin: '1000px 0px' }).observe(box);
     if (calm) return;
-    var ready = pick(v.dataset.filmName, small);
+    /* 映像は、文字と写真が出そろってから読み始める */
+    var ready = new Promise(function (ok) {
+      if (document.readyState === 'complete') ok(); else window.addEventListener('load', ok);
+    }).then(function () { return pick(v.dataset.filmName, small); });
     function play() {
       ready.then(function (src) {
         if (!v.src) v.src = src;
